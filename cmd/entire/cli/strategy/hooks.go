@@ -471,8 +471,8 @@ const (
 	// one that another tool moved aside, is a shape we no longer write: it runs
 	// Entire from the working tree (broken as well as stale, since the path it
 	// names is gone), it is a pre-push hook from before Entire read git's ref
-	// list, or it is a moved copy that chains without the guard (see
-	// hasStaleMovedEntireHook).
+	// list (the hook itself only), or it is a moved copy that chains without the
+	// guard (see hasStaleMovedEntireHook).
 	GitHooksOutdated
 )
 
@@ -1038,7 +1038,7 @@ func installHooks(ctx context.Context, lockRoot, root *os.Root, hooksDir string,
 	for _, spec := range specs {
 		backupName := spec.name + backupSuffix
 
-		reclaimed, err := reclaimFromPreCommit(root, spec.name)
+		reclaimed, err := reclaimFromPreCommit(root, spec.name, spec.keepHook)
 		if err != nil {
 			return installedCount, fmt.Errorf("failed to take %s back from pre-commit or prek: %w", spec.name, err)
 		}
