@@ -1,0 +1,1 @@
+Start decorated Python and templated C++ symbols at their first decorator or template head
