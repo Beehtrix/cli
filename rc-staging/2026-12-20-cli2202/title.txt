@@ -1,0 +1,1 @@
+test: isolate git config in TestMain wherever tests run git
