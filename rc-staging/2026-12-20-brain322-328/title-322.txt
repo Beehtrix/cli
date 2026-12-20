@@ -1,0 +1,1 @@
+fix(seed): keep the agent prompt off the command line on Windows

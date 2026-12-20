@@ -1,0 +1,1 @@
+fix(agent): say when auto ignores ENTIRE_BRAIN_OLLAMA_URL
