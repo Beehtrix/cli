@@ -1,0 +1,1 @@
+Fixed in 19197928. The identity check now lstats both spellings with `osroot.LstatNoSymlinks`. A path with a symlinked directory on it keeps the agent's spelling, a deletion included, and it is dropped beneath that symlinked directory as on main. `TestTrackedSpelling_RefusesSymlinkedDirectories` covers it and fails without the change.
